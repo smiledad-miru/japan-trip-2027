@@ -301,6 +301,7 @@ h3.sec::before{content:"★";color:var(--red);margin-right:6px;text-shadow:1px 1
 .plc{display:flex;gap:10px;align-items:center;justify-content:space-between;border-radius:16px;padding:12px 14px;margin-bottom:12px;flex-wrap:wrap}
 .plc .n{font-weight:700;font-size:17px;line-height:1.4}
 .plc .j{color:var(--ink2);font-size:14px;font-weight:700}
+.gift{display:block}.gift .where{font-weight:700;margin-top:6px;font-size:15px}.gift .why{margin-top:4px;font-size:15.5px;line-height:1.55}
 .plc .go{display:flex;gap:6px;flex-wrap:wrap}
 </style>
 </head>
@@ -374,7 +375,7 @@ h3.sec::before{content:"★";color:var(--red);margin-right:6px;text-shadow:1px 1
   var ZL={tokyo:'도쿄',fuji:'후지산',osaka:'오사카',move:'이동'};
   var SLOTS=[['am','오전'],['pm','오후'],['eve','저녁']];
     var CATS=['예약','할인·패스','교통','쇼핑·면세','준비'];
-  var TABS=[['plan','일정'],['weather','날씨'],['map','길찾기'],['deals','예약·할인'],['todo','체크리스트'],['phrase','여행 일본어'],['translate','번역기'],['stay','항공·숙소']];
+  var TABS=[['plan','일정'],['weather','날씨'],['map','길찾기'],['gift','기념품'],['deals','예약·할인'],['todo','체크리스트'],['phrase','여행 일본어'],['translate','번역기'],['stay','항공·숙소']];
   var S={tab:'plan',day:null,view:'day',cat:'전체',pcat:'기본',tr:{dir:'ko2ja',input:'',res:null,busy:false,err:''},db:null,canWrite:true,state:'loading',loaded:{},data:{days:{},stops:{},tips:{},todos:{},flights:{},hotels:{}}};
   try{var sv=localStorage.getItem('jp27');if(sv){var o=JSON.parse(sv);if(o.day)S.day=o.day;}}catch(e){}
   var h=(location.hash||'').slice(1);if(TABS.some(function(t){return t[0]===h}))S.tab=h;
@@ -714,7 +715,7 @@ h3.sec::before{content:"★";color:var(--red);margin-right:6px;text-shadow:1px 1
 
   function draw(){
     var ae=document.activeElement;if(S.force)S.force=false;else if((S.tab==='translate'&&ae&&ae.id==='tr_in')||(S.tab==='map'&&ae&&ae.id==='mq'))return;
-    var p=S.tab==='plan'?planPanel():S.tab==='weather'?wxPanel():S.tab==='map'?mapPanel():S.tab==='deals'?dealsPanel():S.tab==='todo'?todoPanel():S.tab==='phrase'?phrasePanel():S.tab==='translate'?translatePanel():stayPanel();
+    var p=S.tab==='plan'?planPanel():S.tab==='weather'?wxPanel():S.tab==='map'?mapPanel():S.tab==='gift'?giftPanel():S.tab==='deals'?dealsPanel():S.tab==='todo'?todoPanel():S.tab==='phrase'?phrasePanel():S.tab==='translate'?translatePanel():stayPanel();
     $('#app').innerHTML=mast()+tabs()+'<main class="wrap">'+banner()+p+'</main>'+
       '<footer class="foot">가격·운영 시간·예약 조건은 2026년 11월 기준 자료예요. 출발 전에 공식 사이트에서 다시 확인하세요.</footer>';
   }
@@ -805,6 +806,41 @@ h3.sec::before{content:"★";color:var(--red);margin-right:6px;text-shadow:1px 1
       });
     });
     return out+'<p class="note">장소 이름은 일정에 나온 곳 기준이에요. 정확한 위치는 지도에서 한 번 더 확인하세요.</p>';
+  }
+
+
+  /* ---------- 기념품 ---------- */
+  var GIFTS=[
+    ['과자·디저트','도쿄',[
+      ['도쿄 바나나','東京ばな奈','도쿄역·공항 기념품 가게','바나나 크림이 든 폭신한 카스테라. 가장 무난한 단체 선물이에요.'],
+      ['닌교야키 (센소지 앞)','人形焼','센소지 가는 길 상점가','갓 구운 걸 바로 먹어도 좋고, 포장해서 선물하기도 좋아요.'],
+      ['킷캣 지역·계절 한정 맛','キットカット','편의점·돈키호테·공항','가볍고 가격 부담이 적어 반 친구, 직장 선물로 좋아요.']]],
+    ['과자·디저트','후지산·가와구치코',[
+      ['신겐모치','信玄餅','가와구치코 일대 기념품점·휴게소','콩가루와 흑당 시럽을 찍어 먹는 야마나시 대표 간식이에요.'],
+      ['후지산 모양 과자·굿즈','富士山','가와구치코 역 앞·오이시공원 주변','후지산 그림이 있는 쿠키·마그넷은 여행 기념으로 좋아요.']]],
+    ['과자·디저트','오사카',[
+      ['551호라이 돼지고기 찐만두','551蓬莱 豚まん','신오사카역·난바 매장','오사카 대표 먹거리예요. 냄새와 유통기한 때문에 당일 먹는 게 안전해요(확인 필요).'],
+      ['리쿠로 오지상 치즈케이크','りくろーおじさんの店','난바 본점','갓 구운 치즈케이크가 유명해요. 줄이 길 수 있어요.'],
+      ['타코야키 맛 과자','たこ焼き味','도톤보리·공항 기념품점','오사카 분위기의 재미있는 선물이에요.']]],
+    ['쇼핑','공통',[
+      ['핫팩·파스·약국 상비약','カイロ・湿布','드럭스토어·돈키호테','2월 추위에 핫팩은 일본에서 사도 싸요. 약은 성분을 꼭 확인하세요.'],
+      ['일본 편의점 과자·컵라면','コンビニ菓子','편의점·슈퍼','한국에 없는 한정 맛이 많아서 가볍게 담기 좋아요.'],
+      ['USJ 파크 한정 굿즈','ユニバ','USJ 안 상점','입장한 날 기념으로 사는 편이 좋아요. 짐이 많아지니 마지막에 사세요.']]]
+  ];
+  S.gcat='전체';
+  function giftPanel(){
+    var cats=['전체','도쿄','후지산·가와구치코','오사카','공통'];
+    var out='<div class="cats" role="group" aria-label="지역">'+cats.map(function(c){return '<button data-a="gcat" data-id="'+esc(c)+'" aria-pressed="'+(S.gcat===c)+'">'+esc(c)+'</button>'}).join('')+'</div>';
+    var n=0;
+    GIFTS.forEach(function(g){
+      var items=g[2].filter(function(){return S.gcat==='전체'||S.gcat===g[1]});
+      if(!items.length)return;
+      out+='<h3 class="sec">'+esc(g[1])+' · '+esc(g[0])+'</h3>';
+      items.forEach(function(it){
+        out+='<div class="plc gift"><div><div class="n">'+esc(it[0])+'</div><div class="j">'+esc(it[1])+'</div><div class="where">📍 '+esc(it[2])+'</div><div class="why">'+esc(it[3])+'</div></div></div>';
+      });
+    });
+    return out+'<p class="note">가게 위치와 재고, 가격은 바뀔 수 있어요. 가기 전에 한 번 더 확인하세요. 식품은 한국 반입 규정과 유통기한도 살펴보세요.</p>';
   }
 
   /* ---------- 입력 창 ---------- */
@@ -898,6 +934,7 @@ h3.sec::before{content:"★";color:var(--red);margin-right:6px;text-shadow:1px 1
     else if(a==='tbig'){var q2=trP();if(q2)showPhrase(q2);}
     else if(a==='tcopy'){var R=S.tr.res;if(R&&navigator.clipboard)navigator.clipboard.writeText(R.out).then(function(){toast('복사했어요.')}).catch(function(){toast('복사하지 못했어요.')});else toast('복사하지 못했어요.');}
     else if(a==='wxrefresh')wxLoad(true);
+    else if(a==='gcat'){S.gcat=id;render();}
     else if(a==='mmode'){S.mmode=id;render();}
     else if(a==='mgo'||a==='msee'){var qv=(($('#mq')||{}).value||'').trim();if(!qv){toast('가고 싶은 곳을 적어 주세요.');return;}window.open(mapUrl(qv,a==='mgo'),'_blank','noopener');}
     else if(a==='mshow'){var mp=MAP_ALL[+id];if(mp)showPhrase([mp[1],mp[0]+' 으로 가 주세요',mp[2]]);}
