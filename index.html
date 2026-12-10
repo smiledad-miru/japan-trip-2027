@@ -7,7 +7,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#2ac1bc">
+<meta name="theme-color" content="#1688ee">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="일본여행">
@@ -186,6 +186,123 @@ main.wrap{padding-top:20px;padding-bottom:32px}
   .pass{grid-template-columns:1fr 104px}
 }
 </style>
+<style id="comic">
+/* ===== 코믹 팝 테마: 굵은 남색 테두리 + 밀리지 않는 그림자 + 도트 배경 ===== */
+:root{
+  --ink:#10244b; --ink2:#405578; --line:#10244b; --card:#fffdf1; --paper:#fffdf1; --sky:#dff4ff;
+  --blue:#1688ee; --yellow:#ffd94a; --red:#ff4f6d;
+  --brand:#1688ee; --brand-d:#0f6fd1; --brand-bg:#dff4ff; --on-brand:#10244b;
+  --z-tokyo:#2f6fe0; --z-fuji:#0b7a58; --z-osaka:#c24e07; --z-move:#5a6573;
+  --need:#9a4300; --needbg:#fff1c2; --done:#0a6b43; --donebg:#d9f7e6; --rec:#4b34a3; --recbg:#ece7ff;
+  --sh:3px 4px 0 var(--ink); --sh-s:2px 3px 0 var(--ink);
+}
+body{
+  background:
+    radial-gradient(circle at 12% 9%,#fff 0 2px,transparent 2.5px) 0 0/17px 17px,
+    linear-gradient(135deg,#eaf9ff 0 48%,#fff4ac 48% 52%,#eaf9ff 52% 100%) fixed;
+  color:var(--ink);font-weight:500;
+}
+a{color:var(--brand-d);font-weight:700}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+
+/* 상단 */
+.mast{
+  background:radial-gradient(circle,rgba(255,255,255,.22) 1.5px,transparent 2px) 0 0/10px 10px,var(--blue);
+  color:#fff;border-bottom:4px solid var(--ink);border-radius:0 0 26px 26px;box-shadow:0 5px 0 rgba(16,36,75,.22);
+}
+.eyebrow{color:#fff;opacity:1;display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:36px;height:36px;border-radius:10px;border:2px solid var(--ink);background:url(icon-192.png) center/cover;box-shadow:var(--sh-s);flex:none}
+h1{color:#fff;text-shadow:2px 3px 0 var(--ink)}
+.sub{color:#fff;font-weight:700}
+.dday{background:var(--yellow);color:var(--ink);border:3px solid var(--ink);box-shadow:var(--sh);transform:rotate(2deg)}
+.dd-l,.dd-n{color:var(--ink)}
+.chip{background:#fff;border:2px solid var(--ink);box-shadow:var(--sh-s);color:var(--ink)}
+.chip .c-d,.chip .c-w{color:var(--ink)}
+.chip .c-z{color:#fff;background:var(--zc);border-radius:999px;padding:1px 7px;font-size:12px;margin-top:4px;align-self:center;white-space:nowrap}
+.chip[aria-pressed="true"]{background:var(--yellow);box-shadow:var(--sh);transform:translateY(-2px)}
+.chip[aria-pressed="true"] .c-z{color:#fff}
+
+/* 탭 */
+.tabs{background:var(--paper);border-bottom:3px solid var(--ink)}
+.tabs .wrap{gap:8px;padding-top:10px;padding-bottom:13px;padding-right:20px}
+.tab{background:#fff;border:2px solid var(--ink);color:var(--ink);box-shadow:var(--sh-s);padding:8px 16px}
+.tab[aria-selected="true"]{background:var(--red);color:#fff}
+
+/* 버튼류 */
+.seg{background:#fff;border:2px solid var(--ink);box-shadow:var(--sh-s)}
+.seg button{color:var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--yellow);box-shadow:none;color:var(--ink)}
+.btn{background:#fff;border:2px solid var(--ink);box-shadow:var(--sh-s);color:var(--ink)}
+.btn:active{transform:translate(2px,3px);box-shadow:none}
+.btn.pri{background:var(--brand-d);color:#fff;border-color:var(--ink)}
+.btn.ghost{background:transparent;border-color:transparent;box-shadow:none;color:var(--ink2)}
+.btn.danger{background:#fff;color:#b3122e;border-color:var(--ink)}
+.btn[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+a.btn.pri{color:#fff}
+.cats button{background:#fff;border:2px solid var(--ink);color:var(--ink);box-shadow:var(--sh-s)}
+.cats button[aria-pressed="true"]{background:var(--red);color:#fff}
+
+/* 카드 */
+.guide,.stop,.fact,.tip,.todo,.pass,.hotel,.ph,.tr-out,.tbl-w,.empty,.wxc,.wxr,.plc,.mapbox{
+  background:var(--paper);border:3px solid var(--ink);box-shadow:var(--sh);
+}
+.empty{border-style:dashed;box-shadow:none}
+.banner{background:#fff8c7;color:var(--ink);border:2px solid var(--ink);box-shadow:var(--sh-s)}
+.dn{border:2px solid var(--ink);box-shadow:var(--sh-s);color:#fff}
+.stay{background:var(--yellow);color:var(--ink);border:2px solid var(--ink);box-shadow:var(--sh-s)}
+.slot-l{background:var(--brand-d);color:#fff;border:2px solid var(--ink);box-shadow:var(--sh-s)}
+.tag{border:2px solid var(--ink)}
+.pill{border:2px solid var(--ink)}
+.pill.ghost{background:#fff;color:var(--ink2)}
+.add{border:2px dashed var(--ink);color:var(--ink);background:rgba(255,255,255,.6)}
+.pass-s{background:var(--yellow);border-left:3px solid var(--ink)}
+.pass-s b,.pass-s span{color:var(--ink)}
+.tip .k{border:2px solid var(--ink)}
+.prog{background:#fff;border:2px solid var(--ink);height:16px}
+.prog i{background:var(--blue)}
+.chk{border:3px solid var(--ink);background:#fff}
+.chk[aria-checked="true"]{background:var(--brand-d);border-color:var(--ink)}
+.when{border:1.5px solid var(--ink)}
+th{background:var(--yellow);color:var(--ink)}
+th,td{border-bottom:1.5px solid var(--ink)}
+h3.sec::before{content:"★";color:var(--red);margin-right:6px;text-shadow:1px 1px 0 var(--ink)}
+.sheet{background:var(--paper);border:3px solid var(--ink);box-shadow:var(--sh)}
+.sheet input,.sheet textarea,.sheet select,#tr_in,#mq{background:#fff;border:2px solid var(--ink);color:var(--ink)}
+.toast{background:var(--ink);border:2px solid var(--yellow)}
+.ph-say::after{background-color:var(--brand-d);border:2px solid var(--ink)}
+.ph .r,.show-r,.tr-sub{color:var(--brand-d)}
+.foot{color:var(--ink2)}
+
+/* 날씨 */
+.wxg{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:20px}
+.wxc{border-radius:18px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.wxc .p{font:400 20px/1.2 var(--disp)}
+.wxc .t{font:400 36px/1.1 var(--disp);white-space:nowrap}
+.wxc .t span{font-size:30px;margin-left:6px}
+.wxc .d{color:var(--ink2);font-size:14.5px;font-weight:700}
+.wxr{display:flex;align-items:center;gap:10px;border-radius:16px;padding:10px 14px;margin-bottom:12px}
+.wx-d{min-width:78px;line-height:1.35}
+.wx-d b{display:block;font-size:17px}
+.wx-d small{color:var(--ink2);font-size:13.5px;font-weight:700}
+.wx-i{font-size:30px;line-height:1}
+.wx-t{flex:1;line-height:1.35;min-width:0}
+.wx-t b{font:400 22px/1.2 var(--disp)}
+.wx-t small{display:block;color:var(--ink2);font-size:13.5px;font-weight:700}
+.wx-s{border:2px solid var(--ink);border-radius:999px;padding:3px 10px;font:700 13px/1.2 var(--body);white-space:nowrap}
+.wx-s.fc{background:var(--brand-d);color:#fff}
+.wx-s.ar{background:var(--yellow);color:var(--ink)}
+.wx-sum{background:#fff8c7;border:2px solid var(--ink);border-radius:14px;padding:12px 14px;font-weight:700;margin:0 0 14px}
+
+/* 길찾기 */
+.mapbox{border-radius:18px;padding:16px;display:grid;gap:10px;margin-bottom:20px}
+#mq{width:100%;font:inherit;font-size:17px;border-radius:14px;padding:12px 14px}
+.mapbox .row2{display:flex;gap:8px;flex-wrap:wrap}
+.plc{display:flex;gap:10px;align-items:center;justify-content:space-between;border-radius:16px;padding:12px 14px;margin-bottom:12px;flex-wrap:wrap}
+.plc .n{font-weight:700;font-size:17px;line-height:1.4}
+.plc .j{color:var(--ink2);font-size:14px;font-weight:700}
+.plc .go{display:flex;gap:6px;flex-wrap:wrap}
+</style>
 </head>
 <body>
 <div id="app"><div class="wrap" style="padding-top:40px">불러오는 중…</div></div>
@@ -257,7 +374,7 @@ main.wrap{padding-top:20px;padding-bottom:32px}
   var ZL={tokyo:'도쿄',fuji:'후지산',osaka:'오사카',move:'이동'};
   var SLOTS=[['am','오전'],['pm','오후'],['eve','저녁']];
     var CATS=['예약','할인·패스','교통','쇼핑·면세','준비'];
-  var TABS=[['plan','일정'],['deals','예약·할인'],['todo','체크리스트'],['phrase','여행 일본어'],['translate','번역기'],['stay','항공·숙소']];
+  var TABS=[['plan','일정'],['weather','날씨'],['map','길찾기'],['deals','예약·할인'],['todo','체크리스트'],['phrase','여행 일본어'],['translate','번역기'],['stay','항공·숙소']];
   var S={tab:'plan',day:null,view:'day',cat:'전체',pcat:'기본',tr:{dir:'ko2ja',input:'',res:null,busy:false,err:''},db:null,canWrite:true,state:'loading',loaded:{},data:{days:{},stops:{},tips:{},todos:{},flights:{},hotels:{}}};
   try{var sv=localStorage.getItem('jp27');if(sv){var o=JSON.parse(sv);if(o.day)S.day=o.day;}}catch(e){}
   var h=(location.hash||'').slice(1);if(TABS.some(function(t){return t[0]===h}))S.tab=h;
@@ -596,10 +713,98 @@ main.wrap{padding-top:20px;padding-bottom:32px}
   }
 
   function draw(){
-    var ae=document.activeElement;if(S.force)S.force=false;else if(S.tab==='translate'&&ae&&ae.id==='tr_in')return;
-    var p=S.tab==='plan'?planPanel():S.tab==='deals'?dealsPanel():S.tab==='todo'?todoPanel():S.tab==='phrase'?phrasePanel():S.tab==='translate'?translatePanel():stayPanel();
+    var ae=document.activeElement;if(S.force)S.force=false;else if((S.tab==='translate'&&ae&&ae.id==='tr_in')||(S.tab==='map'&&ae&&ae.id==='mq'))return;
+    var p=S.tab==='plan'?planPanel():S.tab==='weather'?wxPanel():S.tab==='map'?mapPanel():S.tab==='deals'?dealsPanel():S.tab==='todo'?todoPanel():S.tab==='phrase'?phrasePanel():S.tab==='translate'?translatePanel():stayPanel();
     $('#app').innerHTML=mast()+tabs()+'<main class="wrap">'+banner()+p+'</main>'+
       '<footer class="foot">가격·운영 시간·예약 조건은 2026년 11월 기준 자료예요. 출발 전에 공식 사이트에서 다시 확인하세요.</footer>';
+  }
+
+
+  /* ---------- 날씨 (Open-Meteo) ---------- */
+  var WX_KEYS=['tokyo','fuji','osaka'];
+  var WX_P={tokyo:{n:'도쿄',lat:35.6762,lon:139.6503},fuji:{n:'가와구치코(후지산)',lat:35.5114,lon:138.7686},osaka:{n:'오사카',lat:34.6687,lon:135.5013}};
+  function wmo(c){
+    if(c===0)return ['☀️','맑음'];if(c===1)return ['🌤️','대체로 맑음'];if(c===2)return ['⛅','구름 조금'];if(c===3)return ['☁️','흐림'];
+    if(c===45||c===48)return ['🌫️','안개'];if(c>=51&&c<=57)return ['🌦️','이슬비'];if(c>=61&&c<=67)return ['🌧️','비'];
+    if(c>=71&&c<=77)return ['🌨️','눈'];if(c>=80&&c<=82)return ['🌧️','소나기'];if(c===85||c===86)return ['❄️','눈 소나기'];if(c>=95)return ['⛈️','뇌우'];
+    return ['🌡️','-'];
+  }
+  S.wx={at:0,busy:false,err:false,fc:null,ar:null};
+  function wxLoad(force){
+    var w=S.wx;if(w.busy)return;if(!force&&w.fc&&Date.now()-w.at<30*60*1000)return;
+    w.busy=true;w.err=false;render();
+    var la=WX_KEYS.map(function(k){return WX_P[k].lat}).join(','),lo=WX_KEYS.map(function(k){return WX_P[k].lon}).join(','),tz='&timezone=Asia%2FTokyo';
+    var f='https://api.open-meteo.com/v1/forecast?latitude='+la+'&longitude='+lo+'&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max'+tz+'&forecast_days=16';
+    var a='https://archive-api.open-meteo.com/v1/archive?latitude='+la+'&longitude='+lo+'&start_date=2026-02-04&end_date=2026-02-11&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum'+tz;
+    Promise.all([
+      fetch(f).then(function(r){if(!r.ok)throw new Error('fc');return r.json()}),
+      fetch(a).then(function(r){return r.ok?r.json():null}).catch(function(){return null})
+    ]).then(function(r){w.fc=r[0];w.ar=r[1];w.at=Date.now();w.busy=false;render();})
+      .catch(function(){w.busy=false;w.err=true;render();});
+  }
+  function wxRow(date,key){
+    var w=S.wx,i=WX_KEYS.indexOf(key),f=w.fc&&w.fc[i],a=w.ar&&w.ar[i],j,k;
+    if(f&&f.daily){j=f.daily.time.indexOf(date);if(j>=0)return {src:'fc',c:f.daily.weather_code[j],hi:f.daily.temperature_2m_max[j],lo:f.daily.temperature_2m_min[j],pop:f.daily.precipitation_probability_max[j]};}
+    if(a&&a.daily){k=a.daily.time.indexOf('2026'+date.slice(4));if(k>=0)return {src:'ar',c:a.daily.weather_code[k],hi:a.daily.temperature_2m_max[k],lo:a.daily.temperature_2m_min[k],mm:a.daily.precipitation_sum[k]};}
+    return null;
+  }
+  function rd(n){return n==null?'-':Math.round(n)}
+  function wxPanel(){
+    var w=S.wx,out='';
+    if(w.err)out+='<div class="banner">날씨를 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침을 눌러 주세요.</div>';
+    out+='<div class="bar"><h3 class="sec" style="margin:0">지금 날씨</h3><button class="btn sm" data-a="wxrefresh">'+(w.busy?'불러오는 중…':'새로고침')+'</button></div>';
+    if(w.fc){
+      out+='<div class="wxg">'+WX_KEYS.map(function(k,i){var f=w.fc[i],c=f&&f.current,dd=f&&f.daily;if(!c)return '';var m=wmo(c.weather_code);
+        return '<div class="wxc"><div><div class="p">'+esc(WX_P[k].n)+'</div><div class="d">'+m[1]+(dd?' · 오늘 '+rd(dd.temperature_2m_max[0])+'° / '+rd(dd.temperature_2m_min[0])+'°':'')+'</div></div><div class="t">'+rd(c.temperature_2m)+'°<span>'+m[0]+'</span></div></div>'}).join('')+'</div>';
+    }else if(w.busy)out+='<div class="empty">불러오는 중…</div>';
+    out+='<h3 class="sec">여행 날짜별 날씨</h3><p class="note" style="margin:0 0 12px">예보는 약 2주 앞까지만 나와요. 그보다 먼 날짜는 <b>작년 같은 날의 실제 날씨</b>를 참고로 보여줘요. 출발이 가까워지면 자동으로 예보로 바뀌어요.</p>';
+    var rows=[],ds=days();
+    ds.forEach(function(d){var key=d.zone==='fuji'?'fuji':d.zone==='tokyo'?'tokyo':'osaka',r=wxRow(d.date,key);rows.push({d:d,key:key,r:r});});
+    var sumHi=[],sumLo=[];
+    out+=rows.map(function(x){var p=dateParts(x.d.date),r=x.r;
+      var place=x.d.zone==='move'?'이동 · 오사카':WX_P[x.key].n.replace('(후지산)','');
+      if(!r)return '<div class="wxr"><div class="wx-d"><b>'+p.m+'/'+p.d+' ('+esc(x.d.dow)+')</b><small>'+esc(place)+'</small></div><div class="wx-t"><small>'+(w.busy?'불러오는 중…':'자료 없음')+'</small></div></div>';
+      if(r.hi!=null)sumHi.push(r.hi);if(r.lo!=null)sumLo.push(r.lo);
+      var m=wmo(r.c),sub=m[1]+(r.src==='fc'?(r.pop!=null?' · 비·눈 확률 '+r.pop+'%':''):(r.mm>=1?' · 강수 '+rd(r.mm)+'mm':''));
+      return '<div class="wxr"><div class="wx-d"><b>'+p.m+'/'+p.d+' ('+esc(x.d.dow)+')</b><small>'+esc(place)+'</small></div><div class="wx-i">'+m[0]+'</div>'+
+        '<div class="wx-t"><b>'+rd(r.hi)+'° / '+rd(r.lo)+'°</b><small>'+esc(sub)+'</small></div><span class="wx-s '+r.src+'">'+(r.src==='fc'?'예보':'작년 참고')+'</span></div>';
+    }).join('');
+    if(sumHi.length&&sumLo.length){
+      var avg=function(a){return a.reduce(function(x,y){return x+y},0)/a.length};
+      out+='<p class="wx-sum">참고 기온: 낮 평균 '+rd(avg(sumHi))+'°, 아침·밤 평균 '+rd(avg(sumLo))+'° (가장 추운 날 '+rd(Math.min.apply(null,sumLo))+'°). 겹쳐 입을 옷과 핫팩을 챙기세요.</p>';
+    }
+    return out+'<p class="note">날씨 자료: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> · 일본 현지 시각 기준 · 온도는 낮 최고 / 아침 최저예요.</p>';
+  }
+
+  /* ---------- 길찾기 (구글맵 링크) ---------- */
+  var MODES=[['transit','대중교통'],['walking','도보'],['driving','택시·차']];
+  S.mmode='transit';
+  var MAPS=[
+    ['숙소',[['니폰 세이넨칸 호텔 (도쿄)','日本青年館ホテル','니폰 세이넨칸 호테루'],['호텔 몬토레 그라스미아 오사카','ホテルモントレ グラスミア大阪','호테루 몬토레 구라스미아 오-사카']]],
+    ['공항·역·터미널',[['나리타 국제공항','成田国際空港','나리타 코쿠사이쿠-코-'],['간사이 국제공항','関西国際空港','칸사이 코쿠사이쿠-코-'],['도쿄역','東京駅','토-쿄-에키'],['버스타 신주쿠 (고속버스)','バスタ新宿','바스타 신주쿠'],['가와구치코역','河口湖駅','카와구치코 에키'],['신오사카역','新大阪駅','신오-사카 에키'],['난바역','なんば駅','난바 에키'],['OCAT (공항버스 타는 곳)','大阪シティエアターミナル','오-사카 시티 에아-타-미나루']]],
+    ['도쿄',[['센소지','浅草寺','센소-지'],['도쿄 스카이트리','東京スカイツリー','토-쿄- 스카이츠리-'],['메이지 신궁','明治神宮','메-지 진구-'],['다케시타도리','竹下通り','타케시타 도-리'],['시부야 스카이','渋谷スクランブルスクエア','시부야 스크람부루 스퀘아'],['시부야 스크램블 교차로','渋谷スクランブル交差点','시부야 스크람부루 코-사텐']]],
+    ['후지산 · 가와구치코',[['오이시공원','大石公園','오-이시 코-엔'],['후지산 파노라마 로프웨이','富士山パノラマロープウェイ','후지산 파노라마 로-프웨-']]],
+    ['오사카',[['유니버설 스튜디오 재팬 (USJ)','ユニバーサル・スタジオ・ジャパン','유니바-사루 스타지오 자판'],['오사카성','大阪城','오-사카조-'],['구로몬 시장','黒門市場','쿠로몬 이치바'],['도톤보리','道頓堀','도-톤보리'],['신사이바시','心斎橋筋商店街','신사이바시스지 쇼-텐가이']]]
+  ];
+  var MAP_ALL=[];MAPS.forEach(function(g){g[1].forEach(function(p){MAP_ALL.push(p)})});
+  function mapUrl(q,go){var e=encodeURIComponent(q);return go?'https://www.google.com/maps/dir/?api=1&destination='+e+'&travelmode='+S.mmode:'https://www.google.com/maps/search/?api=1&query='+e;}
+  function mapPanel(){
+    var out='<div class="mapbox"><h3 class="sec" style="margin:0">가고 싶은 곳 찾기</h3>'+
+      '<input id="mq" type="text" inputmode="text" autocomplete="off" placeholder="장소 이름 (일본어가 가장 정확해요)">'+
+      '<div class="row2"><button class="btn pri" data-a="mgo">길찾기</button><button class="btn" data-a="msee">지도에서 보기</button></div>'+
+      '<div class="seg" role="group" aria-label="이동 방법">'+MODES.map(function(m){return '<button data-a="mmode" data-id="'+m[0]+'" aria-pressed="'+(S.mmode===m[0])+'">'+m[1]+'</button>'}).join('')+'</div>'+
+      '<p class="note" style="margin:0">구글맵이 열려요. <b>내 위치에서 출발</b>하고, 폰에 구글맵 앱이 있으면 앱으로 열려요. 일본에서는 기차 환승·플랫폼까지 알려 줘요. 위치 권한을 허용해야 해요.</p></div>';
+    var n=0;
+    MAPS.forEach(function(g){
+      out+='<h3 class="sec">'+esc(g[0])+'</h3>';
+      g[1].forEach(function(p){var i=n++;
+        out+='<div class="plc"><div><div class="n">'+esc(p[0])+'</div><div class="j">'+esc(p[1])+'</div></div><div class="go">'+
+          '<a class="btn sm pri" href="'+mapUrl(p[1],true)+'" target="_blank" rel="noopener">길찾기</a>'+
+          '<a class="btn sm" href="'+mapUrl(p[1],false)+'" target="_blank" rel="noopener">지도</a>'+
+          '<button class="btn sm" data-a="mshow" data-id="'+i+'">택시 기사님께</button></div></div>';
+      });
+    });
+    return out+'<p class="note">장소 이름은 일정에 나온 곳 기준이에요. 정확한 위치는 지도에서 한 번 더 확인하세요.</p>';
   }
 
   /* ---------- 입력 창 ---------- */
@@ -666,7 +871,7 @@ main.wrap{padding-top:20px;padding-bottom:32px}
   document.addEventListener('click',function(e){
     var el=e.target.closest('[data-a]');if(!el)return;
     var a=el.dataset.a,id=el.dataset.id;
-    if(a==='tab'){S.tab=id;try{history.replaceState(null,'','#'+id)}catch(x){location.hash=id}render();window.scrollTo(0,0);}
+    if(a==='tab'){S.tab=id;try{history.replaceState(null,'','#'+id)}catch(x){location.hash=id}render();window.scrollTo(0,0);if(id==='weather')wxLoad();}
     else if(a==='day'){S.day=id;S.tab='plan';S.view='day';try{localStorage.setItem('jp27',JSON.stringify({day:id}))}catch(x){}try{history.replaceState(null,'','#plan')}catch(x){}render();}
     else if(a==='view'){S.view=id;render();}
     else if(a==='cat'){S.cat=id;render();}
@@ -692,6 +897,10 @@ main.wrap{padding-top:20px;padding-bottom:32px}
     else if(a==='tsay'){var q=trP();if(q)say(q);}
     else if(a==='tbig'){var q2=trP();if(q2)showPhrase(q2);}
     else if(a==='tcopy'){var R=S.tr.res;if(R&&navigator.clipboard)navigator.clipboard.writeText(R.out).then(function(){toast('복사했어요.')}).catch(function(){toast('복사하지 못했어요.')});else toast('복사하지 못했어요.');}
+    else if(a==='wxrefresh')wxLoad(true);
+    else if(a==='mmode'){S.mmode=id;render();}
+    else if(a==='mgo'||a==='msee'){var qv=(($('#mq')||{}).value||'').trim();if(!qv){toast('가고 싶은 곳을 적어 주세요.');return;}window.open(mapUrl(qv,a==='mgo'),'_blank','noopener');}
+    else if(a==='mshow'){var mp=MAP_ALL[+id];if(mp)showPhrase([mp[1],mp[0]+' 으로 가 주세요',mp[2]]);}
     else if(a==='editFlight')editFlight(id);
     else if(a==='editHotel')editHotel(id);
   });
@@ -734,6 +943,8 @@ main.wrap{padding-top:20px;padding-bottom:32px}
       },function(err){clearTimeout(timer);S.state=(err&&err.code==='revoked')?'nodb':'slow';render();});
     });
   }
+  if(S.tab==='weather')wxLoad();
+  document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target&&e.target.id==='mq'){e.preventDefault();var el=document.querySelector('[data-a="mgo"]');if(el)el.click();}});
   init();
 })();
 </script>
