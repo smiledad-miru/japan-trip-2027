@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 일본 가족여행</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+JP:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6f8; --card:#fff; --ink:#1f2328; --ink2:#5f6773; --line:#e3e7ec;
+  --brand:#2ac1bc; --brand-d:#087f7b; --brand-bg:#e3f8f7; --on-brand:#06403d;
+  --tokyo:#2f6fe0; --fuji:#0f9d73; --osaka:#e8650f; --move:#6b7482;
+  --z-tokyo:#2f6fe0; --z-fuji:#0f9d73; --z-osaka:#e8650f; --z-move:#6b7482;
+  --need:#a24a00; --needbg:#fff1dc; --done:#0b7a4b; --donebg:#e0f6ea; --rec:#5b3fa8; --recbg:#eee9fb;
+  --disp:'Jua','Noto Sans KR',sans-serif;
+  --body:'Noto Sans KR','Noto Sans JP',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--body);-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--brand-d);font-weight:500}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:8px}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+
+/* 상단 */
+.mast{background:var(--brand);color:var(--on-brand);padding-top:22px;border-radius:0 0 28px 28px}
+.eyebrow{font:700 14px/1.3 var(--body);color:var(--on-brand);opacity:.85}
+.mhead{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin:10px 0 18px;flex-wrap:wrap}
+h1{font:400 clamp(30px,7vw,42px)/1.2 var(--disp);margin:0;text-wrap:balance;color:var(--on-brand)}
+.sub{margin:6px 0 0;font-weight:500;font-size:16px}
+.dday{background:#fff;color:var(--on-brand);border-radius:16px;padding:8px 16px;text-align:center;min-width:92px;box-shadow:0 3px 0 rgba(6,64,61,.18)}
+.dd-l{display:block;font:700 13px/1.3 var(--body)}
+.dd-n{display:block;font:400 30px/1.15 var(--disp)}
+.strip{display:flex;gap:8px;padding:0 0 18px;overflow-x:auto;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.chip{background:rgba(255,255,255,.55);border:0;border-radius:16px;color:var(--on-brand);padding:10px 8px;text-align:center;min-width:66px;flex:1 0 66px;display:flex;flex-direction:column;gap:0}
+.chip .c-d{font:700 18px/1.3 var(--body)}
+.chip .c-w{font-size:14px;font-weight:500}
+.chip .c-z{font-size:13px;font-weight:700;margin-top:2px;color:var(--on-brand)}
+.chip[aria-pressed="true"]{background:#fff;box-shadow:0 3px 0 rgba(6,64,61,.2)}
+.chip[aria-pressed="true"] .c-z{color:var(--zc)}
+.zt{--zc:var(--z-tokyo)}.zf{--zc:var(--z-fuji)}.zo{--zc:var(--z-osaka)}.zm{--zc:var(--z-move)}
+
+/* 탭 */
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:none}
+.tab{background:none;border:0;padding:10px 16px;font-size:16px;font-weight:700;color:var(--ink2);border-radius:999px;white-space:nowrap}
+.tab[aria-selected="true"]{background:var(--ink);color:#fff}
+
+main{padding-top:20px;padding-bottom:40px}
+.banner{background:var(--needbg);color:var(--need);border-radius:14px;padding:12px 16px;margin-bottom:16px;font-size:15px;font-weight:500}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.seg{display:inline-flex;background:#e9edf1;border-radius:14px;padding:4px;gap:4px}
+.seg button{background:none;border:0;padding:9px 16px;font-size:15px;font-weight:700;color:var(--ink2);border-radius:11px}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.btn{white-space:nowrap;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:9px 15px;font-size:15px;font-weight:700;min-height:42px}
+.btn.pri{background:var(--brand-d);color:#fff;border-color:var(--brand-d)}
+.btn.ghost{background:none;border-color:transparent;color:var(--ink2)}
+.btn.danger{color:#c62828;border-color:#c62828;background:none}
+.btn.sm{padding:5px 12px;font-size:14px;min-height:34px}
+.btn[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* 하루 */
+.dayhead{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.dn{font:400 26px/1 var(--disp);color:#fff;background:var(--z);border-radius:14px;padding:10px 14px}
+.dayhead h2{margin:0;font:400 28px/1.2 var(--disp)}
+.reg{color:var(--ink2);font-weight:500}
+.stay{margin-left:auto;background:var(--brand-bg);color:var(--on-brand);border-radius:999px;padding:7px 16px;font-size:15px;font-weight:700}
+.guide{background:var(--card);border-radius:18px;padding:16px 18px;margin-bottom:18px;box-shadow:0 2px 8px rgba(20,30,50,.06)}
+.guide-h{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.tag{font:700 14px/1 var(--body);color:var(--rec);background:var(--recbg);padding:7px 11px;border-radius:999px}
+.guide p{margin:0;max-width:68ch;font-size:16px}
+.slot{margin-bottom:18px}
+.slot-l{display:inline-block;font:400 18px/1 var(--disp);color:var(--on-brand);background:var(--brand);padding:7px 14px;border-radius:999px;margin-bottom:10px}
+.slot-b{display:grid;gap:10px}
+.stop{background:var(--card);border-radius:18px;padding:14px 16px;display:grid;gap:8px;box-shadow:0 2px 8px rgba(20,30,50,.06)}
+.stop-t{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.stop h4{margin:0;font-size:18px;font-weight:700;text-wrap:balance;line-height:1.45}
+.note{color:var(--ink2);font-size:15px;margin:0;max-width:64ch}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.pill{border-radius:999px;padding:4px 12px;font-size:14px;font-weight:700;border:0;min-height:30px}
+.pill.need{color:var(--need);background:var(--needbg)}
+.pill.done{color:var(--done);background:var(--donebg)}
+.pill.rec{color:var(--rec);background:var(--recbg)}
+.pill.ghost{color:var(--ink2);background:#eef1f4;font-weight:500}
+.add{background:none;border:2px dashed #c9d1d9;border-radius:16px;padding:12px;color:var(--ink2);font-size:15px;font-weight:700}
+.pager{display:flex;justify-content:space-between;margin-top:8px}
+.tbl-w{overflow-x:auto;border-radius:16px;background:var(--card);box-shadow:0 2px 8px rgba(20,30,50,.06)}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px}
+th,td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font:700 14px/1 var(--body);color:var(--ink2);background:#f0f3f6}
+td.dt{font:700 15px/1.4 var(--body);white-space:nowrap}
+td ul{margin:0;padding-left:18px}
+
+/* 예약·할인 */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:18px}
+.fact{background:var(--card);border-radius:16px;padding:14px 16px;box-shadow:0 2px 8px rgba(20,30,50,.06)}
+.fact b{display:block;font:400 24px/1.25 var(--disp)}
+.fact span{display:block;font-size:15px;color:var(--ink2)}
+.fact small{font-size:13.5px;color:var(--ink2)}
+.cats{display:flex;gap:8px;flex-wrap:wrap}
+.cats button{border:0;background:#e9edf1;border-radius:999px;padding:8px 16px;font-size:15px;font-weight:700;color:var(--ink2)}
+.cats button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.tip{background:var(--card);border-radius:18px;padding:16px 18px;display:grid;gap:8px;align-content:start;box-shadow:0 2px 8px rgba(20,30,50,.06)}
+.tip .k{font:700 14px/1 var(--body);color:#fff;background:var(--c);padding:6px 11px;border-radius:999px;justify-self:start}
+.tip h3{margin:0;font-size:19px;font-weight:700;text-wrap:balance;line-height:1.45}
+.tip p{margin:0;font-size:15.5px;color:var(--ink2)}
+.tip a{font-size:14.5px;word-break:break-all}
+[data-cat="예약"]{--c:#d9480f}[data-cat="할인·패스"]{--c:#0f9d73}[data-cat="교통"]{--c:#2f6fe0}[data-cat="쇼핑·면세"]{--c:#a8620a}[data-cat="준비"]{--c:#6b7482}
+
+/* 체크리스트 */
+.prog{background:#dfe5ea;border-radius:99px;height:12px;overflow:hidden;margin:8px 0 6px}
+.prog i{display:block;height:100%;background:var(--brand);border-radius:99px}
+.todo{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;background:var(--card);border-radius:16px;padding:12px 16px;margin-bottom:8px;box-shadow:0 2px 8px rgba(20,30,50,.06)}
+.chk{width:32px;height:32px;border-radius:50%;border:2.5px solid #b6c0ca;background:none;display:grid;place-items:center;font-weight:900;color:#fff;padding:0;font-size:18px}
+.chk[aria-checked="true"]{background:var(--brand-d);border-color:var(--brand-d)}
+.todo .tx{font-size:16.5px;font-weight:500}
+.todo.d .tx{text-decoration:line-through;color:var(--ink2)}
+.when{font-size:14px;color:var(--need);background:var(--needbg);border-radius:999px;padding:2px 10px;display:inline-block;margin-top:3px;font-weight:500}
+h3.sec{font:400 22px/1.3 var(--disp);margin:22px 0 10px}
+
+/* 항공·숙소 */
+.pass{display:grid;grid-template-columns:1fr 124px;background:var(--card);border-radius:18px;margin-bottom:12px;box-shadow:0 2px 8px rgba(20,30,50,.06);overflow:hidden}
+.pass-m{padding:16px 18px;display:grid;gap:4px}
+.pass-s{background:var(--brand-bg);padding:14px;display:grid;align-content:center;text-align:center;gap:2px}
+.pass-s b{font:400 32px/1 var(--disp);color:var(--on-brand)}
+.pass-s span{font:700 14px/1.2 var(--body);color:var(--on-brand)}
+.pass h3{margin:0;font:400 24px/1.25 var(--disp)}
+.times{font:700 17px/1.4 var(--body)}
+.hotel{background:var(--card);border-radius:18px;padding:16px 18px;margin-bottom:12px;display:grid;gap:6px;box-shadow:0 2px 8px rgba(20,30,50,.06)}
+.hotel h3{margin:0;font:400 24px/1.25 var(--disp)}
+.foot{color:var(--ink2);font-size:14px;padding:0 16px 40px;max-width:860px;margin:0 auto}
+.empty{background:var(--card);border:2px dashed #c9d1d9;border-radius:16px;padding:28px;text-align:center;color:var(--ink2)}
+
+/* 입력 창 */
+.ov{position:fixed;inset:0;background:rgba(10,20,30,.55);display:flex;align-items:flex-end;justify-content:center;z-index:20;padding:0}
+.ov[hidden]{display:none}
+.sheet{background:var(--card);width:100%;max-width:560px;max-height:92%;overflow:auto;border-radius:24px 24px 0 0;padding:22px 18px 24px;display:grid;gap:14px}
+@media(min-width:640px){.ov{align-items:center}.sheet{border-radius:24px}}
+.sheet h2{margin:0;font:400 24px/1.25 var(--disp)}
+.sheet label{display:grid;gap:5px;font-size:15px;color:var(--ink2);font-weight:700}
+.sheet input,.sheet textarea,.sheet select{font:inherit;font-size:16px;color:var(--ink);background:#f4f6f8;border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;width:100%}
+.acts{display:flex;gap:8px;align-items:center}.acts span{flex:1}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;font-size:15px;font-weight:500;z-index:30;max-width:92%}
+.toast[hidden]{display:none}
+
+/* 일본어 */
+.ph{--spk:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 9v6h4l5 4V5L7 9H3z' fill='%23fff'/%3E%3Cpath d='M15 8.5a5 5 0 0 1 0 7M17.5 6a8.5 8.5 0 0 1 0 12' stroke='%23fff' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background:var(--card);border-radius:18px;display:grid;position:relative;box-shadow:0 2px 8px rgba(20,30,50,.06)}
+.ph-say{background:none;border:0;padding:14px 68px 10px 16px;display:grid;gap:3px;text-align:left;width:100%}
+.ph-say::after{content:"";position:absolute;right:14px;top:14px;width:44px;height:44px;border-radius:50%;background:var(--brand-d) var(--spk) center/58% no-repeat}
+.ph.on .ph-say::after{box-shadow:0 0 0 6px rgba(42,193,188,.4)}
+.ph-big{background:none;border:0;border-top:1px solid var(--line);padding:9px 16px;text-align:right;color:var(--ink2);font-size:14px;font-weight:700}
+.ph .j{font:700 22px/1.45 var(--body);color:var(--ink)}
+.ph .r{font-size:16px;color:var(--brand-d);font-weight:700}
+.ph .m{font-size:15px;color:var(--ink2)}
+.show{display:grid;gap:10px;text-align:center;padding:14px 0}
+.show-h{font:700 clamp(30px,9vw,46px)/1.35 var(--body);overflow-wrap:anywhere}
+.show-r{font-size:19px;color:var(--brand-d);font-weight:700}
+.show-k{font-size:16px;color:var(--ink2)}
+
+/* 번역기 */
+#tr_in{width:100%;font:inherit;font-size:18px;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px;margin:0 0 10px;resize:vertical}
+.mic{font-size:17px;padding:13px 18px}.mic.rec{background:#d9480f;color:#fff;border-color:#d9480f}
+.tr-part{min-height:22px;color:var(--ink2);font-size:15px;margin:-4px 0 10px}
+.tr-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tr-out{background:var(--card);border-radius:18px;padding:16px 18px;display:grid;gap:6px;box-shadow:0 2px 8px rgba(20,30,50,.06)}
+.tr-big{font:700 clamp(24px,6vw,34px)/1.4 var(--body);overflow-wrap:anywhere}
+.tr-sub{color:var(--brand-d);font-weight:700}
+.tr-src{color:var(--ink2);font-size:15px}
+main.wrap{padding-top:20px;padding-bottom:32px}
+@media(max-width:640px){
+  .stay{margin-left:0}
+  .pass{grid-template-columns:1fr 104px}
+}
+</style>
+</head>
+<body>
+<div id="app"><div class="wrap" style="padding-top:40px">불러오는 중…</div></div>
+<div class="ov" id="modal" hidden><form class="sheet" id="form"></form></div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+/* 저장소 연결: 구글 시트(Apps Script)를 앱의 데이터 저장소처럼 쓰기 위한 연결부 */
+(function(){
+  var COLS=['days','stops','tips','todos','flights','hotels'];
+  var API='https://script.google.com/macros/s/AKfycbwY7Q5oL9hjuX0WmZ-vhgQr_kZHUwTE4CklR_ha7FQxFUVqjHqGMjZhXoUpvTG6whIWVg/exec';
+  var cache={},subs={},errs={},ready={},busy=0,failed=false;
+  COLS.forEach(function(c){cache[c]={};subs[c]=[];errs[c]=[];});
+  function snap(c){return {metadata:{fromCache:false},docs:Object.keys(cache[c]).map(function(id){return {id:id,data:function(){return JSON.parse(JSON.stringify(cache[c][id]))}}})};}
+  function notify(c){subs[c].forEach(function(cb){try{cb(snap(c))}catch(e){console.error(e)}});}
+  function call(fn,args){
+    var req=fn==='apiGetAll'
+      ?fetch(API+'?a=all',{credentials:'omit'})
+      :fetch(API,{method:'POST',credentials:'omit',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:fn,args:args||[]})});
+    return req.then(function(r){return r.json();}).then(function(j){
+      if(!j||!j.ok)throw {code:'server',message:String(j&&j.err||'fail')};
+      return j.data;
+    },function(e){throw {code:'server',message:String(e&&e.message||e)};});
+  }
+  function pull(){
+    if(busy>0)return Promise.resolve();
+    return call('apiGetAll').then(function(all){
+      if(busy>0)return;
+      failed=false;
+      COLS.forEach(function(c){
+        var n=all[c]||{},first=!ready[c];
+        if(first||JSON.stringify(n)!==JSON.stringify(cache[c])){cache[c]=n;ready[c]=true;notify(c);}
+      });
+    }).catch(function(e){
+      if(!failed){failed=true;COLS.forEach(function(c){if(!ready[c])errs[c].forEach(function(cb){cb({code:'unavailable'})});});}
+    });
+  }
+  function rid(){return 'n'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
+  function write(fn,c,id,args,local){
+    busy++;
+    var before=JSON.stringify(cache[c]);
+    local();notify(c);
+    return call(fn,args).then(function(){busy--;},function(e){busy--;try{cache[c]=JSON.parse(before);}catch(x){}notify(c);throw e;});
+  }
+  var db={collection:function(c){return {
+    onSnapshot:function(cb,eb){subs[c].push(cb);if(eb)errs[c].push(eb);if(ready[c])cb(snap(c));return function(){};},
+    doc:function(id){
+      var did=id||rid();
+      return {id:did,
+        set:function(d){return write('apiSet',c,did,[c,did,d],function(){cache[c][did]=JSON.parse(JSON.stringify(d));});},
+        update:function(p){return write('apiUpdate',c,did,[c,did,p],function(){cache[c][did]=Object.assign({},cache[c][did]||{},p);});},
+        delete:function(){return write('apiDelete',c,did,[c,did],function(){delete cache[c][did];});}
+      };
+    }};}};
+  window.claude={use:function(n){return Promise.resolve(n==='db'?db:null);}};
+  pull();
+  setInterval(pull,20000);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)pull();});
+})();
+</script>
+
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)};
+  var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]})};
+  var nl=function(s){return esc(s).replace(/\n/g,'<br>')};
+  var COLLS=['days','stops','tips','todos','flights','hotels'];
+  var ZC={tokyo:'zt',fuji:'zf',osaka:'zo',move:'zm'};
+  var ZL={tokyo:'도쿄',fuji:'후지산',osaka:'오사카',move:'이동'};
+  var SLOTS=[['am','오전'],['pm','오후'],['eve','저녁']];
+    var CATS=['예약','할인·패스','교통','쇼핑·면세','준비'];
+  var TABS=[['plan','일정'],['deals','예약·할인'],['todo','체크리스트'],['phrase','여행 일본어'],['translate','번역기'],['stay','항공·숙소']];
+  var S={tab:'plan',day:null,view:'day',cat:'전체',pcat:'기본',tr:{dir:'ko2ja',input:'',res:null,busy:false,err:''},db:null,canWrite:true,state:'loading',loaded:{},data:{days:{},stops:{},tips:{},todos:{},flights:{},hotels:{}}};
+  try{var sv=localStorage.getItem('jp27');if(sv){var o=JSON.parse(sv);if(o.day)S.day=o.day;}}catch(e){}
+  var h=(location.hash||'').slice(1);if(TABS.some(function(t){return t[0]===h}))S.tab=h;
+
+  var pending=false;
+  function render(){if(pending)return;pending=true;requestAnimationFrame(function(){pending=false;draw();});}
+  function toast(m){var t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(function(){t.hidden=true},3200);}
+  function list(c){return Object.keys(S.data[c]).map(function(id){var o=S.data[c][id];return Object.assign({id:id},o)});}
+  function byOrd(a,b){return (a.ord||0)-(b.ord||0)}
+  function days(){return list('days').sort(function(a,b){return (a.n||0)-(b.n||0)})}
+  function dateParts(s){var p=String(s||'').split('-');return {m:+p[1],d:+p[2]}}
+  function ddayInfo(){
+    var t=new Date(2027,1,4),e=new Date(2027,1,11),n=new Date();n.setHours(0,0,0,0);
+    var d=Math.round((t-n)/864e5);
+    if(d>0)return {l:'출발까지',n:'D-'+d};
+    if(n<=e)return {l:'여행 중',n:(1-d)+'일차'};
+    return {l:'추억',n:'완료'};
+  }
+
+  /* ---------- 쓰기 ---------- */
+  function write(fn){
+    if(!S.db){toast('저장 기능을 쓸 수 없어요. 로그인 상태를 확인해 주세요.');return Promise.resolve();}
+    if(!S.canWrite){toast('보기 전용이에요. 편집 권한이 필요해요.');return Promise.resolve();}
+    return fn().catch(function(e){
+      if(e&&e.code==='invalid_argument'){S.canWrite=false;render();toast('수정 권한이 없어요. 공유 설정에서 편집 권한을 받아 주세요.');}
+      else toast('저장하지 못했어요. 잠시 후 다시 시도해 주세요.');
+    });
+  }
+  function put(c,id,data){return write(function(){return S.db.collection(c).doc(id).set(data)})}
+  function patch(c,id,data){return write(function(){return S.db.collection(c).doc(id).update(data)})}
+  function del(c,id){return write(function(){return S.db.collection(c).doc(id).delete()})}
+  function newId(c){return S.db?S.db.collection(c).doc().id:String(Date.now())}
+  function clean(o){var r={};Object.keys(o).forEach(function(k){if(o[k]!==undefined)r[k]=o[k]});return r}
+
+  /* ---------- 화면 ---------- */
+  function mast(){
+    var ds=days(),dd=ddayInfo();
+    return '<header class="mast"><div class="wrap">'+
+      '<div class="eyebrow">가족여행 · 2027.02.04 – 02.11</div>'+
+      '<div class="mhead"><div><h1>도쿄 4박, 오사카 3박</h1><p class="sub">도쿄 → 후지산 → 오사카 · USJ · 7박 8일 가족여행</p></div>'+
+      '<div class="dday"><span class="dd-l">'+dd.l+'</span><span class="dd-n">'+dd.n+'</span></div></div>'+
+      '<div class="strip">'+ds.map(function(d){var p=dateParts(d.date);
+        return '<button class="chip '+(ZC[d.zone]||'zt')+'" data-a="day" data-id="'+esc(d.id)+'" aria-pressed="'+(S.tab==='plan'&&S.view==='day'&&d.id===curDay(ds))+'">'+
+          '<span class="c-d">'+p.m+'/'+p.d+'</span><span class="c-w">'+esc(d.dow)+'</span><span class="c-z">'+(ZL[d.zone]||'')+'</span></button>'}).join('')+'</div>'+
+      '</div></header>';
+  }
+  function curDay(ds){ds=ds||days();if(S.day&&S.data.days[S.day])return S.day;return ds.length?ds[0].id:null}
+  function tabs(){
+    return '<nav class="tabs"><div class="wrap" role="tablist">'+TABS.map(function(t){
+      return '<button class="tab" role="tab" data-a="tab" data-id="'+t[0]+'" aria-selected="'+(S.tab===t[0])+'">'+t[1]+'</button>'}).join('')+'</div></nav>';
+  }
+  function banner(){
+    if(S.state==='nodb')return '<div class="banner">저장 공간에 연결하지 못했어요. 새로고침해 보세요.</div>';
+    if(S.state==='slow')return '<div class="banner">데이터를 아직 불러오지 못했어요. 네트워크를 확인해 주세요. 불러온 내용은 최신이 아닐 수 있어요.</div>';
+    if(!S.canWrite)return '<div class="banner">보기 전용이에요. 일정을 고치려면 편집(Contributor) 권한이 필요해요.</div>';
+    return '';
+  }
+  function pill(s,id){
+    var w=S.canWrite;
+    if(s==='need')return '<button class="pill need" '+(w?'data-a="status" data-id="'+id+'"':'')+' title="눌러서 상태 변경">예약 필요</button>';
+    if(s==='done')return '<button class="pill done" '+(w?'data-a="status" data-id="'+id+'"':'')+' title="눌러서 상태 변경">예약 완료</button>';
+    return w?'<button class="pill ghost" data-a="status" data-id="'+id+'">예약 표시</button>':'';
+  }
+  function dayView(d,ds){
+    var z=ZC[d.zone]||'zt',p=dateParts(d.date),idx=ds.findIndex(function(x){return x.id===d.id});
+    var stops=list('stops').filter(function(s){return s.day===d.id}).sort(byOrd);
+    var w=S.canWrite;
+    var out='<section class="'+z+'" style="--z:var(--'+(d.zone==='move'?'move':d.zone||'tokyo')+')">'+
+      '<div class="dayhead"><div class="dn">'+d.n+'<small>일차</small></div><div><h2>'+p.m+'월 '+p.d+'일 ('+esc(d.dow)+')</h2><div class="reg">'+esc(d.region)+'</div></div>'+
+      (d.stay?'<div class="stay">숙박 · <b>'+esc(d.stay)+'</b></div>':'')+'</div>'+
+      '<div class="guide"><div class="guide-h"><span class="tag">가이드 노트</span>'+(w?'<button class="btn sm ghost" data-a="editGuide" data-id="'+d.id+'">수정</button>':'')+'</div>'+
+      '<p>'+(d.guide?nl(d.guide):'<span class="note">아직 가이드 노트가 없어요.</span>')+'</p></div>';
+    SLOTS.forEach(function(sl){
+      var items=stops.filter(function(s){return s.slot===sl[0]});
+      out+='<div class="slot"><div class="slot-l">'+sl[1]+'</div><div class="slot-b">'+
+        items.map(function(s){
+          return '<article class="stop"><div class="stop-t"><h4>'+esc(s.text)+'</h4>'+(w?'<button class="btn sm ghost" data-a="editStop" data-id="'+s.id+'">수정</button>':'')+'</div>'+
+            (s.note?'<p class="note">'+nl(s.note)+'</p>':'')+
+            '<div class="row">'+(s.rec?'<span class="pill rec">가이드 추천</span>':'')+pill(s.status,s.id)+'</div></article>'}).join('')+
+        (w?'<button class="add" data-a="addStop" data-id="'+d.id+'" data-slot="'+sl[0]+'">＋ '+sl[1]+' 일정 추가</button>':'')+
+        (!w&&!items.length?'<span class="note">일정 없음</span>':'')+
+      '</div></div>';
+    });
+    out+='<div class="pager">'+(idx>0?'<button class="btn" data-a="day" data-id="'+ds[idx-1].id+'">← 이전 날</button>':'<span></span>')+
+      (idx<ds.length-1?'<button class="btn" data-a="day" data-id="'+ds[idx+1].id+'">다음 날 →</button>':'<span></span>')+'</div></section>';
+    return out;
+  }
+  function tableView(ds){
+    var stops=list('stops').sort(byOrd);
+    function cell(id,sl){var it=stops.filter(function(s){return s.day===id&&s.slot===sl});return it.length?'<ul>'+it.map(function(s){return '<li>'+esc(s.text)+'</li>'}).join('')+'</ul>':'';}
+    return '<div class="tbl-w"><table><thead><tr><th>날짜</th><th>지역</th><th>오전</th><th>오후</th><th>저녁</th><th>숙박</th></tr></thead><tbody>'+
+      ds.map(function(d){var p=dateParts(d.date);return '<tr><td class="dt">'+p.m+'/'+p.d+' '+esc(d.dow)+'</td><td>'+esc(d.region)+'</td><td>'+cell(d.id,'am')+'</td><td>'+cell(d.id,'pm')+'</td><td>'+cell(d.id,'eve')+'</td><td>'+esc(d.stay)+'</td></tr>'}).join('')+
+      '</tbody></table></div>';
+  }
+  function planPanel(){
+    var ds=days();
+    if(!ds.length)return empty();
+    var d=S.data.days[curDay(ds)];d=Object.assign({id:curDay(ds)},d);
+    return '<div class="bar"><div class="seg"><button data-a="view" data-id="day" aria-pressed="'+(S.view==='day')+'">하루씩</button><button data-a="view" data-id="table" aria-pressed="'+(S.view==='table')+'">전체 표</button></div></div>'+
+      (S.view==='table'?tableView(ds):dayView(d,ds));
+  }
+  function empty(){
+    if(S.state==='loading')return '<div class="empty">불러오는 중…</div>';
+    return '<div class="empty">아직 등록된 내용이 없어요.</div>';
+  }
+  function dealsPanel(){
+    var facts=[['도쿄 서브웨이 티켓','¥1,000~2,000','24·48·72시간권 · 소아 반값'],['오사카 어메이징 패스','¥3,500 / ¥5,000','1일권 · 2일권 · USJ 제외'],['면세 환급','10%','같은 매장·같은 날 세전 ¥5,000 이상'],['신주쿠→가와구치코 버스','¥2,200','성인 편도 · 소아 ¥1,100']];
+    var tips=list('tips').sort(byOrd).filter(function(t){return S.cat==='전체'||t.cat===S.cat});
+    return '<div class="facts">'+facts.map(function(f){return '<div class="fact"><span>'+f[0]+'</span><b>'+f[1]+'</b><span>'+f[2]+'</span><small>2026.11 확인 · 출발 전 재확인</small></div>'}).join('')+'</div>'+
+      '<div class="bar"><div class="cats">'+['전체'].concat(CATS).map(function(c){return '<button data-a="cat" data-id="'+c+'" aria-pressed="'+(S.cat===c)+'">'+c+'</button>'}).join('')+'</div>'+
+      (S.canWrite?'<button class="btn pri" data-a="addTip">＋ 팁 추가</button>':'')+'</div>'+
+      (tips.length?'<div class="cards">'+tips.map(function(t){
+        var link=/^https?:\/\//.test(t.link||'')?'<a href="'+esc(t.link)+'" target="_blank" rel="noopener noreferrer">'+esc(t.link.replace(/^https?:\/\//,'').replace(/\/$/,''))+'</a>':'';
+        return '<article class="tip" data-cat="'+esc(t.cat)+'"><div class="row" style="justify-content:space-between"><span class="k">'+esc(t.cat)+'</span>'+(S.canWrite?'<button class="btn sm ghost" data-a="editTip" data-id="'+t.id+'">수정</button>':'')+'</div>'+
+          '<h3>'+esc(t.title)+'</h3><p>'+nl(t.body)+'</p>'+link+'</article>'}).join('')+'</div>':empty());
+  }
+  function todoPanel(){
+    var all=list('todos').sort(byOrd),done=all.filter(function(t){return t.done}).length;
+    var pct=all.length?Math.round(done/all.length*100):0;
+    var out='<div class="bar"><div style="flex:1;min-width:200px"><b>준비 진행률 '+done+' / '+all.length+'</b><div class="prog"><i style="width:'+pct+'%"></i></div></div></div>';
+    ['예약','준비'].forEach(function(c){
+      var it=all.filter(function(t){return t.cat===c});
+      out+='<h3 class="sec">'+(c==='예약'?'예약해야 할 것':'출발 전 준비')+'</h3>'+
+        it.map(function(t){return '<div class="todo'+(t.done?' d':'')+'"><button class="chk" role="checkbox" aria-checked="'+(!!t.done)+'" aria-label="완료 표시" '+(S.canWrite?'data-a="toggle" data-id="'+t.id+'"':'')+'>'+(t.done?'✓':'')+'</button>'+
+          '<div><div class="tx">'+esc(t.text)+'</div>'+(t.when?'<span class="when">'+esc(t.when)+'</span>':'')+'</div>'+
+          (S.canWrite?'<button class="btn sm ghost" data-a="editTodo" data-id="'+t.id+'">수정</button>':'<span></span>')+'</div>'}).join('')+
+        (S.canWrite?'<button class="add" style="width:100%" data-a="addTodo" data-id="'+c+'">＋ 항목 추가</button>':'');
+    });
+    return out;
+  }
+  function stayPanel(){
+    var w=S.canWrite,out='<h3 class="sec" style="margin-top:0">항공편</h3>';
+    list('flights').sort(byOrd).forEach(function(f){var p=dateParts(f.date);
+      out+='<div class="pass"><div class="pass-m"><span class="tag" style="width:max-content">'+esc(f.label)+'</span><h3>'+esc(f.route)+'</h3><div class="times">'+esc(f.dep)+(f.arr?' → '+esc(f.arr):'')+'</div>'+(f.note?'<p class="note">'+nl(f.note)+'</p>':'')+(w?'<div><button class="btn sm ghost" data-a="editFlight" data-id="'+f.id+'">수정</button></div>':'')+'</div>'+
+        '<div class="pass-s"><span>DATE</span><b>'+p.m+'/'+p.d+'</b><span>'+esc(f.dow||'')+'</span></div></div>'});
+    out+='<h3 class="sec">숙소</h3>';
+    list('hotels').sort(byOrd).forEach(function(x){
+      out+='<div class="hotel"><span class="tag" style="width:max-content">'+esc(x.city)+' '+esc(x.nights)+'박</span><h3>'+esc(x.name)+'</h3><div class="note">'+esc(x.stay)+'</div>'+
+        (x.route?'<div><b>기준 동선</b><br>'+nl(x.route)+'</div>':'')+(x.note?'<p class="note">'+nl(x.note)+'</p>':'')+(w?'<div><button class="btn sm ghost" data-a="editHotel" data-id="'+x.id+'">수정</button></div>':'')+'</div>'});
+    return out+'<p class="note">예약번호나 여권 정보 같은 민감한 내용은 이 앱에 적지 마세요. 가족 모두에게 보여요.</p>';
+  }
+  /* ---------- 여행 일본어 ---------- */
+  var PCATS=['기본','식당','교통','쇼핑·면세','숙소','위급','이번 여행 지명','표지판','숫자·금액'];
+  var PH=[
+    ['こんにちは','안녕하세요 (낮 인사)','콘니치와','기본'],
+    ['おはようございます','안녕하세요 (아침 인사)','오하요- 고자이마스','기본'],
+    ['ありがとうございます','감사합니다','아리가토- 고자이마스','기본'],
+    ['すみません','실례합니다 · 저기요 · 죄송합니다','스미마셍','기본'],
+    ['お願いします','부탁합니다','오네가이시마스','기본'],
+    ['はい / いいえ','네 / 아니요','하이 / 이-에','기본'],
+    ['大丈夫です','괜찮아요 (거절할 때도 써요)','다이죠-부데스','기본'],
+    ['わかりません','모르겠어요','와카리마셍','기본'],
+    ['韓国語は話せますか？','한국어 할 수 있나요?','칸코쿠고와 하나세마스카?','기본'],
+    ['英語は話せますか？','영어 할 수 있나요?','에-고와 하나세마스카?','기본'],
+    ['ゆっくり話してください','천천히 말해 주세요','육쿠리 하나시테 쿠다사이','기본'],
+    ['もう一度お願いします','한 번 더 부탁합니다','모- 이치도 오네가이시마스','기본'],
+    ['トイレはどこですか？','화장실은 어디예요?','토이레와 도코데스카?','기본'],
+    ['四人です','4명이에요 (2명 후타리 · 3명 산닌 · 5명 고닌)','요닌데스','식당'],
+    ['メニューをください','메뉴판 주세요','메뉴-오 쿠다사이','식당'],
+    ['おすすめは何ですか？','추천 메뉴가 뭐예요?','오스스메와 난데스카?','식당'],
+    ['これをください','이거 주세요','코레오 쿠다사이','식당'],
+    ['これを二つお願いします','이거 두 개 부탁합니다','코레오 후타츠 오네가이시마스','식당'],
+    ['お水をください','물 주세요','오미즈오 쿠다사이','식당'],
+    ['辛くしないでください','맵지 않게 해 주세요','카라쿠 시나이데 쿠다사이','식당'],
+    ['アレルギーがあります','알레르기가 있어요 (재료를 알려 주세요)','아레루기-가 아리마스','식당'],
+    ['持ち帰りでお願いします','포장해 주세요','모치카에리데 오네가이시마스','식당'],
+    ['お会計をお願いします','계산해 주세요','오카이케이오 오네가이시마스','식당'],
+    ['クレジットカードは使えますか？','신용카드 쓸 수 있나요?','쿠레짓토카-도와 츠카에마스카?','식당'],
+    ['ごちそうさまでした','잘 먹었습니다','고치소-사마데시타','식당'],
+    ['〇〇駅はどこですか？','~역은 어디예요?','〇〇에키와 도코데스카?','교통'],
+    ['この電車は〇〇に行きますか？','이 전철은 ~에 가나요?','코노 덴샤와 〇〇니 이키마스카?','교통'],
+    ['何番線ですか？','몇 번 승강장이에요?','난반센데스카?','교통'],
+    ['乗り換えはどこですか？','환승은 어디서 하나요?','노리카에와 도코데스카?','교통'],
+    ['切符売り場はどこですか？','표 파는 곳은 어디예요?','킵푸우리바와 도코데스카?','교통'],
+    ['指定席をお願いします','지정석 부탁합니다','시테이세키오 오네가이시마스','교통'],
+    ['最終バスは何時ですか？','막차 버스는 몇 시예요?','사이슈-바스와 난지데스카?','교통'],
+    ['ここまでお願いします','여기까지 부탁합니다 (택시, 주소를 보여 주세요)','코코마데 오네가이시마스','교통'],
+    ['荷物を預けたいです','짐을 맡기고 싶어요','니모츠오 아즈케타이데스','교통'],
+    ['免税できますか？','면세 되나요?','멘제이 데키마스카?','쇼핑·면세'],
+    ['免税カウンターはどこですか？','면세 카운터는 어디예요?','멘제이 카운타-와 도코데스카?','쇼핑·면세'],
+    ['パスポートです','여권이에요','파스포-토데스','쇼핑·면세'],
+    ['これはいくらですか？','이건 얼마예요?','코레와 이쿠라데스카?','쇼핑·면세'],
+    ['試着してもいいですか？','입어 봐도 되나요?','시챠쿠시테모 이이데스카?','쇼핑·면세'],
+    ['別々に包んでください','따로따로 포장해 주세요','베츠베츠니 츠츤데 쿠다사이','쇼핑·면세'],
+    ['プレゼント用に包んでください','선물용으로 포장해 주세요','프레젠토요-니 츠츤데 쿠다사이','쇼핑·면세'],
+    ['袋をください','봉투 주세요','후쿠로오 쿠다사이','쇼핑·면세'],
+    ['現金で払います','현금으로 낼게요','겐킨데 하라이마스','쇼핑·면세'],
+    ['チェックインをお願いします','체크인 부탁합니다','첵쿠인오 오네가이시마스','숙소'],
+    ['チェックアウトは何時ですか？','체크아웃은 몇 시예요?','첵쿠아우토와 난지데스카?','숙소'],
+    ['荷物を預かってもらえますか？','짐을 맡아 주실 수 있나요?','니모츠오 아즈캇테 모라에마스카?','숙소'],
+    ['荷物を大阪のホテルに送りたいです','짐을 오사카 호텔로 보내고 싶어요','니모츠오 오-사카노 호테루니 오쿠리타이데스','숙소'],
+    ['Wi-Fiのパスワードを教えてください','와이파이 비밀번호 알려 주세요','와이화이노 파스와-도오 오시에테 쿠다사이','숙소'],
+    ['タオルをもう一枚お願いします','수건 한 장 더 부탁합니다','타오루오 모- 이치마이 오네가이시마스','숙소'],
+    ['部屋の鍵をなくしました','방 열쇠를 잃어버렸어요','헤야노 카기오 나쿠시마시타','숙소'],
+    ['助けてください','도와주세요','타스케테 쿠다사이','위급'],
+    ['病院に行きたいです','병원에 가고 싶어요','뵤-인니 이키타이데스','위급'],
+    ['気分が悪いです','몸이 안 좋아요','키분가 와루이데스','위급'],
+    ['救急車を呼んでください','구급차를 불러 주세요','큐-큐-샤오 욘데 쿠다사이','위급'],
+    ['警察を呼んでください','경찰을 불러 주세요','케이사츠오 욘데 쿠다사이','위급'],
+    ['パスポートをなくしました','여권을 잃어버렸어요','파스포-토오 나쿠시마시타','위급'],
+    ['財布を落としました','지갑을 잃어버렸어요','사이후오 오토시마시타','위급'],
+    ['成田空港','나리타 공항','나리타쿠-코-','이번 여행 지명'],
+    ['東京駅','도쿄역','토-쿄-에키','이번 여행 지명'],
+    ['浅草','아사쿠사','아사쿠사','이번 여행 지명'],
+    ['東京スカイツリー','도쿄 스카이트리','토-쿄- 스카이츠리-','이번 여행 지명'],
+    ['新宿','신주쿠','신주쿠','이번 여행 지명'],
+    ['河口湖','가와구치코','카와구치코','이번 여행 지명'],
+    ['原宿','하라주쿠','하라주쿠','이번 여행 지명'],
+    ['明治神宮','메이지 신궁','메이지진구-','이번 여행 지명'],
+    ['渋谷','시부야','시부야','이번 여행 지명'],
+    ['新大阪','신오사카','신오-사카','이번 여행 지명'],
+    ['難波','난바','난바','이번 여행 지명'],
+    ['道頓堀','도톤보리','도-톤보리','이번 여행 지명'],
+    ['大阪城','오사카성','오-사카조-','이번 여행 지명'],
+    ['黒門市場','구로몬 시장','쿠로몬이치바','이번 여행 지명'],
+    ['ユニバーサル・スタジオ・ジャパン','유니버설 스튜디오 재팬 (USJ)','유니바-사루 스타지오 자판','이번 여행 지명'],
+    ['関西空港','간사이 공항','칸사이쿠-코-','이번 여행 지명'],
+    ['出口 / 入口','출구 / 입구','데구치 / 이리구치','표지판'],
+    ['改札','개찰구','카이사츠','표지판'],
+    ['乗り換え','환승','노리카에','표지판'],
+    ['禁煙','금연','킨엔','표지판'],
+    ['非常口','비상구','히죠-구치','표지판'],
+    ['男 / 女','남자 / 여자 (화장실)','오토코 / 온나','표지판'],
+    ['押す / 引く','밀기 / 당기기 (문)','오스 / 히쿠','표지판'],
+    ['営業中 / 準備中','영업 중 / 준비 중 (식당 문 앞)','에이교-츄- / 쥰비츄-','표지판'],
+    ['免税','면세 (상점 표시)','멘제이','표지판'],
+    ['一 二 三 四 五 六 七 八 九 十','1부터 10까지','이치 · 니 · 산 · 욘 · 고 · 로쿠 · 나나 · 하치 · 큐- · 쥬-','숫자·금액'],
+    ['千円 / 五千円 / 一万円','1,000엔 / 5,000엔 / 10,000엔','센엔 / 고센엔 / 이치만엔','숫자·금액']
+  ];
+  function phrasePanel(){
+    var items=[];PH.forEach(function(p,i){if(p[3]===S.pcat)items.push([p,i])});
+    return '<div class="bar"><div class="cats">'+PCATS.map(function(c){return '<button data-a="pcat" data-id="'+c+'" aria-pressed="'+(S.pcat===c)+'">'+c+'</button>'}).join('')+'</div><button class="btn" data-a="slow" aria-pressed="'+(!!S.slow)+'">천천히 듣기 '+(S.slow?'켬':'끔')+'</button></div>'+
+      (S.pcat==='위급'?'<div class="banner">일본 긴급 전화: 경찰 110, 화재·구급 119</div>':'')+
+      '<p class="note" style="margin:0 0 12px">카드를 누르면 일본어로 읽어 줘요. "크게 보기"를 누르면 점원에게 화면을 보여 줄 수 있어요. 소리가 안 나면 무음 모드와 볼륨을 확인하세요. 한글 발음은 참고용이에요.</p>'+
+      '<div class="cards">'+items.map(function(x){var p=x[0];return '<div class="ph" data-i="'+x[1]+'"><button class="ph-say" data-a="say" data-id="'+x[1]+'" aria-label="일본어 발음 듣기: '+esc(p[1])+'"><span class="j">'+esc(p[0])+'</span><span class="r">'+esc(p[2])+'</span><span class="m">'+esc(p[1])+'</span></button><button class="ph-big" data-a="show" data-id="'+x[1]+'">크게 보기</button></div>'}).join('')+'</div>';
+  }
+  function jaVoice(){var vs=(window.speechSynthesis&&speechSynthesis.getVoices())||[];for(var k=0;k<vs.length;k++){if(/^ja([-_]|$)/i.test(vs[k].lang))return vs[k];}return null;}
+  if(window.speechSynthesis&&speechSynthesis.getVoices)speechSynthesis.getVoices();
+  function mark(i,on){var el=document.querySelector('.ph[data-i="'+i+'"]');if(el)el.classList.toggle('on',on);}
+  function say(i){
+    var p=Array.isArray(i)?i:PH[i];if(!p)return;
+    var txt=String(p[0]).replace(/〇+/g,'').replace(/\s*\/\s*/g,'、').trim();
+    if(!txt)return;
+    var key0=Array.isArray(i)?null:i;
+    if(S.tts&&S.tts.speak&&!S.ttsBad){
+      try{if(S.tts.stop)S.tts.stop();}catch(e){}
+      if(key0!=null)mark(key0,true);
+      Promise.resolve(S.tts.speak(txt,{language:'ja',rate:S.slow?0.6:0.9})).then(function(){if(key0!=null)mark(key0,false)}).catch(function(e){
+        if(key0!=null)mark(key0,false);
+        var c=e&&e.code;
+        if(c==='not_granted'){S.ttsBad=true;toast('음성 재생이 허용되지 않았어요. 다시 눌러 기기 음성으로 시도해 보세요.');}
+        else if(c!=='cancelled')toast('소리를 내지 못했어요.');
+      });
+      return;
+    }
+    if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){toast('이 기기는 음성 재생을 지원하지 않아요.');return;}
+    try{
+      speechSynthesis.cancel();
+      var u=new SpeechSynthesisUtterance(txt);u.lang='ja-JP';u.rate=S.slow?0.6:0.9;
+      var v=jaVoice();if(v)u.voice=v;
+      var key=Array.isArray(i)?null:i;
+      u.onstart=function(){if(key!=null)mark(key,true)};
+      u.onend=function(){if(key!=null)mark(key,false)};
+      u.onerror=function(e){if(key!=null)mark(key,false);if(e&&e.error&&e.error!=='canceled'&&e.error!=='interrupted')toast('소리를 내지 못했어요. 기기에 일본어 음성이 설치돼 있는지 확인해 주세요.');};
+      speechSynthesis.speak(u);
+    }catch(e){toast('소리를 내지 못했어요.');}
+  }
+  function trP(){var R=S.tr.res;if(!R)return null;var ko=R.dir==='ko2ja';return [ko?R.out:R.src,ko?R.src:R.out,R.reading];}
+  function trErr(c){
+    if(c==='not_granted'||c==='sampling_disabled'||c==='not_declared')return 'Claude 사용이 허용되지 않아 번역할 수 없어요. 허용한 뒤 다시 눌러 주세요.';
+    if(c==='rate_limited')return '요청이 너무 많아요. 잠시 후 다시 눌러 주세요.';
+    if(c==='cancelled')return '';
+    return '번역하지 못했어요. 다시 눌러 주세요.';
+  }
+  async function runTranslate(){
+    var T=S.tr,txt=(T.input||'').trim();
+    if(!txt){toast('번역할 내용을 입력해 주세요.');return;}
+    if(!S.sample){toast('이 환경에서는 번역기를 쓸 수 없어요.');return;}
+    var ko=T.dir==='ko2ja';
+    T.busy=true;T.err='';T.res=null;render();
+    var prompt=ko
+      ?'You are a travel interpreter for a Korean family visiting Japan. Translate the Korean text below into natural, polite Japanese (です・ます) that a tourist can say to shop staff, hotel staff or station staff. Reply with only one JSON object: {"out":"the Japanese translation","reading":"how to pronounce that Japanese, written in Korean hangul","tip":"one short Korean sentence of usage advice, or empty string"}\n\nKorean text:\n'+txt
+      :'You are a travel interpreter for a Korean family visiting Japan. Translate the Japanese text below into natural Korean. Reply with only one JSON object: {"out":"the Korean translation","reading":"how to pronounce the Japanese original, written in Korean hangul","tip":"one short Korean sentence of context or advice, or empty string"}\n\nJapanese text:\n'+txt;
+    try{
+      var r=await S.sample.json(prompt,{modelTier:'quick'});
+      var out=String((r&&r.out)||'').trim();
+      if(!out)throw {code:'invalid_json'};
+      T.res={dir:T.dir,src:txt,out:out,reading:String((r&&r.reading)||''),tip:String((r&&r.tip)||'')};
+    }catch(e){T.res=null;T.err=trErr(e&&e.code);}
+    T.busy=false;render();
+  }
+  var REC=null;
+  function micFallback(){
+    var SRc=window.SpeechRecognition||window.webkitSpeechRecognition,T=S.tr;
+    if(!SRc){toast('이 브라우저는 음성 입력을 지원하지 않아요. 키보드의 마이크 버튼을 쓰세요.');return;}
+    if(T.listening&&REC){try{REC.stop();}catch(e){}return;}
+    T.input='';T.res=null;T.err='';var ta=$('#tr_in');if(ta)ta.value='';
+    var rec=new SRc();REC=rec;rec.lang=T.dir==='ko2ja'?'ko-KR':'ja-JP';rec.interimResults=true;rec.continuous=false;
+    var fin='',gotErr=false;T.micMsg='';
+    rec.onresult=function(e){var t='';for(var k=0;k<e.results.length;k++)t+=e.results[k][0].transcript;fin=t;T.input=t;var a=$('#tr_in');if(a)a.value=t;};
+    rec.onerror=function(e){var c=e&&e.error;gotErr=true;if(c!=='aborted'){T.micMsg=c==='no-speech'?'말소리가 들리지 않았어요. 다시 눌러 말해 보세요.':'이 화면에서는 마이크를 쓸 수 없어요(허용 창이 막혔을 수 있어요). 입력창을 누르고 키보드의 마이크 버튼으로 말해 주세요.';if(c!=='no-speech')T.focusIn=true;}toast(c==='not-allowed'||c==='service-not-allowed'?'마이크 사용이 허용되지 않았어요. 브라우저 설정에서 허용하거나 키보드 마이크를 쓰세요.':c==='no-speech'?'말소리가 들리지 않았어요.':c==='aborted'?'':'음성 입력에 실패했어요. 키보드 마이크를 써 보세요.');};
+    rec.onend=function(){T.listening=false;REC=null;if(!fin.trim()&&!gotErr)T.micMsg='음성이 입력되지 않았어요. 이 화면에서는 마이크가 막혔을 수 있어요. 입력창을 누르고 키보드의 마이크 버튼으로 말해 주세요.';S.force=true;render();if(T.focusIn){T.focusIn=false;setTimeout(function(){var ta0=$('#tr_in');if(ta0){try{ta0.focus()}catch(x){}}},80);}if(fin.trim()&&S.sample)runTranslate();};
+    try{rec.start();T.listening=true;render();}catch(e){T.listening=false;toast('음성 입력을 시작하지 못했어요.');}
+  }
+  function webTr(w){
+    var T=S.tr,txt=(T.input||'').trim();if(!txt){toast('번역할 내용을 먼저 입력해 주세요.');return;}
+    var ko=T.dir==='ko2ja',u=w==='p'
+      ?'https://papago.naver.com/?sk='+(ko?'ko':'ja')+'&tk='+(ko?'ja':'ko')+'&st='+encodeURIComponent(txt)
+      :'https://translate.google.com/?sl='+(ko?'ko':'ja')+'&tl='+(ko?'ja':'ko')+'&text='+encodeURIComponent(txt)+'&op=translate';
+    var win=null;try{win=window.open(u,'_blank','noopener');}catch(e){}
+    if(!win)toast('새 창이 막혔어요. 번역 앱에 직접 붙여 넣어 주세요.');
+  }
+  function translatePanel(){
+    var T=S.tr,ko=T.dir==='ko2ja';
+    var SRc=window.SpeechRecognition||window.webkitSpeechRecognition,canMic=!!(S.dict||SRc),canAI=!!S.sample;
+    var out='<div class="bar"><div class="seg"><button data-a="tdir" data-id="ko2ja" aria-pressed="'+ko+'">한국어 → 일본어</button><button data-a="tdir" data-id="ja2ko" aria-pressed="'+!ko+'">일본어 → 한국어</button></div></div>'+
+      '<textarea id="tr_in" rows="4" placeholder="'+(ko?'일본어로 바꿀 한국어를 적어 주세요. 예: 아이가 먹을 수 있는 메뉴가 있나요?':'한국어로 바꿀 일본어를 붙여 넣어 주세요.')+'">'+esc(T.input)+'</textarea>'+
+      (canMic?'<div class="tr-row"><button class="btn mic'+(T.listening?' rec':'')+'" data-a="tmic">'+(T.listening?'■ 말하기 끝내고 번역':'🎤 말해서 번역')+'</button></div><div class="tr-part" id="tr_part">'+esc(T.partial||'')+'</div><div class="note" style="margin:-6px 0 12px">🎤가 안 되면 입력창을 누르고 키보드의 마이크 버튼으로 말해도 돼요.</div>':'')+
+      '<div class="tr-row">'+(canAI?'<button class="btn pri" data-a="translate"'+(T.busy?' disabled':'')+'>'+(T.busy?'번역 중…':'번역하기')+'</button>':'')+'<button class="btn'+(canAI?'':' pri')+'" data-a="tweb" data-id="g">구글 번역으로 열기</button><button class="btn" data-a="tweb" data-id="p">파파고로 열기</button><button class="btn" data-a="tclear">지우기</button></div>'+(canAI?'':'<div class="banner">입력한 내용을 구글 번역이나 파파고로 열어 번역해요. 급할 때는 "여행 일본어" 탭을 쓰세요.</div>');
+    if(T.micMsg)out+='<div class="banner">'+esc(T.micMsg)+'</div>';
+    if(T.err)out+='<div class="banner">'+esc(T.err)+'</div>';
+    var R=T.res;
+    if(R){
+      var rk=R.dir==='ko2ja';
+      out+='<div class="tr-out"><div class="tr-big">'+esc(R.out)+'</div>'+
+        (rk?'<div class="tr-sub">'+esc(R.reading)+'</div><div class="tr-src">'+esc(R.src)+'</div>':'<div class="tr-src">'+esc(R.src)+'</div><div class="tr-sub">'+esc(R.reading)+'</div>')+
+        (R.tip?'<div class="note">'+esc(R.tip)+'</div>':'')+
+        '<div class="tr-row"><button class="btn pri" data-a="tsay">일본어 듣기</button><button class="btn" data-a="tbig">크게 보기</button><button class="btn" data-a="tcopy">복사</button></div></div>';
+    }
+    return out+'<p class="note" style="margin-top:14px">약·알레르기·응급처럼 중요한 내용은 점원에게 직접 확인하세요.</p>';
+  }
+  function showPhrase(i){
+    var p=Array.isArray(i)?i:PH[i];if(!p)return;var f=$('#form');
+    f.innerHTML='<div class="show"><div class="show-h">'+esc(p[0])+'</div><div class="show-r">'+esc(p[2])+'</div><div class="show-k">'+esc(p[1])+'</div></div><div class="acts"><span></span><button type="button" class="btn" id="f_say">듣기</button><button type="button" class="btn pri" id="f_cancel">닫기</button></div>';
+    $('#modal').hidden=false;$('#f_cancel').onclick=closeForm;$('#f_say').onclick=function(){say(i)};f.onsubmit=function(e){e.preventDefault();closeForm();};
+  }
+
+  function draw(){
+    var ae=document.activeElement;if(S.force)S.force=false;else if(S.tab==='translate'&&ae&&ae.id==='tr_in')return;
+    var p=S.tab==='plan'?planPanel():S.tab==='deals'?dealsPanel():S.tab==='todo'?todoPanel():S.tab==='phrase'?phrasePanel():S.tab==='translate'?translatePanel():stayPanel();
+    $('#app').innerHTML=mast()+tabs()+'<main class="wrap">'+banner()+p+'</main>'+
+      '<footer class="foot">가격·운영 시간·예약 조건은 2026년 11월 기준 자료예요. 출발 전에 공식 사이트에서 다시 확인하세요.</footer>';
+  }
+
+  /* ---------- 입력 창 ---------- */
+  function openForm(cfg){
+    var f=$('#form');
+    f.innerHTML='<h2>'+esc(cfg.title)+'</h2>'+cfg.fields.map(function(x){
+      var v=cfg.values&&cfg.values[x.k]!=null?cfg.values[x.k]:'',id='f_'+x.k,inp;
+      if(x.t==='area')inp='<textarea id="'+id+'" rows="'+(x.rows||5)+'" placeholder="'+esc(x.ph||'')+'">'+esc(v)+'</textarea>';
+      else if(x.t==='sel')inp='<select id="'+id+'">'+x.o.map(function(o){return '<option value="'+esc(o[0])+'"'+(o[0]===v?' selected':'')+'>'+esc(o[1])+'</option>'}).join('')+'</select>';
+      else inp='<input id="'+id+'" type="text" value="'+esc(v)+'" placeholder="'+esc(x.ph||'')+'">';
+      return '<label for="'+id+'">'+esc(x.l)+inp+'</label>'}).join('')+
+      '<div class="acts">'+(cfg.onDelete?'<button type="button" class="btn danger" id="f_del">삭제</button>':'')+'<span></span><button type="button" class="btn ghost" id="f_cancel">취소</button><button type="submit" class="btn pri">저장</button></div>';
+    $('#modal').hidden=false;
+    var first=f.querySelector('input,textarea,select');if(first)first.focus();
+    $('#f_cancel').onclick=closeForm;
+    if(cfg.onDelete){var b=$('#f_del');b.onclick=function(){if(b.dataset.arm){closeForm();cfg.onDelete();}else{b.dataset.arm='1';b.textContent='정말 삭제';}}}
+    f.onsubmit=function(ev){ev.preventDefault();var vals={};cfg.fields.forEach(function(x){vals[x.k]=$('#f_'+x.k).value.trim()});closeForm();cfg.onSave(vals);};
+  }
+  function closeForm(){$('#modal').hidden=true;}
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeForm();});
+  document.addEventListener('input',function(e){if(e.target&&e.target.id==='tr_in')S.tr.input=e.target.value;});
+  $('#modal').addEventListener('mousedown',function(e){if(e.target.id==='modal')closeForm();});
+
+  var STATUS=[['none','표시 없음'],['need','예약 필요'],['done','예약 완료']];
+  function editStop(id,day,slot){
+    var cur=id?S.data.stops[id]:{day:day,slot:slot,status:'none'};
+    openForm({title:id?'일정 수정':'일정 추가',values:cur,
+      fields:[{k:'slot',l:'시간대',t:'sel',o:SLOTS},{k:'text',l:'일정',ph:'예: 센소지 → 카미나리몬'},{k:'note',l:'메모·가이드 팁',t:'area',ph:'시간, 예약 조건, 주의할 점'},{k:'status',l:'예약 상태',t:'sel',o:STATUS}],
+      onSave:function(v){if(!v.text){toast('일정 내용을 적어 주세요.');return;}
+        var data=clean({day:cur.day,slot:v.slot,text:v.text,note:v.note,status:v.status,rec:cur.rec||undefined,ord:id?cur.ord:Date.now()});
+        put('stops',id||newId('stops'),data);},
+      onDelete:id?function(){del('stops',id)}:null});
+  }
+  function editGuide(id){
+    openForm({title:'가이드 노트 수정',values:S.data.days[id],fields:[{k:'guide',l:'가이드 노트',t:'area',rows:9}],
+      onSave:function(v){patch('days',id,{guide:v.guide})}});
+  }
+  function editTip(id){
+    var cur=id?S.data.tips[id]:{cat:S.cat==='전체'?'예약':S.cat};
+    openForm({title:id?'팁 수정':'팁 추가',values:cur,
+      fields:[{k:'cat',l:'분류',t:'sel',o:CATS.map(function(c){return[c,c]})},{k:'title',l:'제목'},{k:'body',l:'내용',t:'area',rows:6},{k:'link',l:'링크 (선택)',ph:'https://'}],
+      onSave:function(v){if(!v.title){toast('제목을 적어 주세요.');return;}put('tips',id||newId('tips'),{cat:v.cat,title:v.title,body:v.body,link:v.link,ord:id?cur.ord:Date.now()});},
+      onDelete:id?function(){del('tips',id)}:null});
+  }
+  function editTodo(id,cat){
+    var cur=id?S.data.todos[id]:{cat:cat||'예약',done:false};
+    openForm({title:id?'항목 수정':'항목 추가',values:cur,
+      fields:[{k:'cat',l:'분류',t:'sel',o:[['예약','예약'],['준비','준비']]},{k:'text',l:'할 일'},{k:'when',l:'시기·마감 (선택)',ph:'예: 1/6 오픈 예상'}],
+      onSave:function(v){if(!v.text){toast('할 일을 적어 주세요.');return;}put('todos',id||newId('todos'),{cat:v.cat,text:v.text,when:v.when,done:!!cur.done,ord:id?cur.ord:Date.now()});},
+      onDelete:id?function(){del('todos',id)}:null});
+  }
+  function editFlight(id){
+    var cur=S.data.flights[id];
+    openForm({title:'항공편 수정',values:cur,fields:[{k:'route',l:'구간'},{k:'dep',l:'출발 시각'},{k:'arr',l:'도착 시각'},{k:'note',l:'메모 (항공사, 편명, 수하물 등)',t:'area',rows:3}],
+      onSave:function(v){patch('flights',id,v)}});
+  }
+  function editHotel(id){
+    var cur=S.data.hotels[id];
+    openForm({title:'숙소 수정',values:cur,fields:[{k:'name',l:'숙소 이름'},{k:'stay',l:'체크인·체크아웃'},{k:'route',l:'기준 동선',t:'area',rows:3},{k:'note',l:'메모',t:'area',rows:3}],
+      onSave:function(v){patch('hotels',id,v)}});
+  }
+
+  /* ---------- 이벤트 ---------- */
+  document.addEventListener('click',function(e){
+    var el=e.target.closest('[data-a]');if(!el)return;
+    var a=el.dataset.a,id=el.dataset.id;
+    if(a==='tab'){S.tab=id;try{history.replaceState(null,'','#'+id)}catch(x){location.hash=id}render();window.scrollTo(0,0);}
+    else if(a==='day'){S.day=id;S.tab='plan';S.view='day';try{localStorage.setItem('jp27',JSON.stringify({day:id}))}catch(x){}try{history.replaceState(null,'','#plan')}catch(x){}render();}
+    else if(a==='view'){S.view=id;render();}
+    else if(a==='cat'){S.cat=id;render();}
+    else if(a==='status'){var s=S.data.stops[id];if(!s)return;var nx=s.status==='need'?'done':s.status==='done'?'none':'need';patch('stops',id,{status:nx});}
+    else if(a==='editStop')editStop(id);
+    else if(a==='addStop')editStop(null,id,el.dataset.slot);
+    else if(a==='editGuide')editGuide(id);
+    else if(a==='addTip')editTip(null);
+    else if(a==='editTip')editTip(id);
+    else if(a==='addTodo')editTodo(null,id);
+    else if(a==='editTodo')editTodo(id);
+    else if(a==='toggle'){var t=S.data.todos[id];if(t)patch('todos',id,{done:!t.done});}
+    else if(a==='pcat'){S.pcat=id;render();}
+    else if(a==='show')showPhrase(+id);
+    else if(a==='say')say(+id);
+    else if(a==='slow'){S.slow=!S.slow;render();}
+    else if(a==='tdir'){S.tr.dir=id;S.tr.res=null;S.tr.err='';render();}
+    else if(a==='translate')runTranslate();
+    else if(a==='tweb')webTr(id);
+    else if(a==='tmic'&&!S.dict){micFallback();}
+    else if(a==='tmic'){var D=S.dict,TT=S.tr;if(D){if(TT.listening){D.stop().catch(function(){});}else{TT.input='';TT.res=null;TT.err='';TT.viaMic=true;var ta2=$('#tr_in');if(ta2)ta2.value='';D.start({language:TT.dir==='ko2ja'?'ko':'ja'}).catch(function(er){TT.viaMic=false;var c=er&&er.code;toast(c==='not_granted'?'마이크 사용이 허용되지 않았어요. 글로 적어 주세요.':c==='dismissed'||c==='stopped'?'':c==='unavailable'?'이 기기에서는 음성 입력을 쓸 수 없어요.':'음성 입력을 시작하지 못했어요.');});}}}
+    else if(a==='tclear'){S.tr.input='';S.tr.res=null;S.tr.err='';render();}
+    else if(a==='tsay'){var q=trP();if(q)say(q);}
+    else if(a==='tbig'){var q2=trP();if(q2)showPhrase(q2);}
+    else if(a==='tcopy'){var R=S.tr.res;if(R&&navigator.clipboard)navigator.clipboard.writeText(R.out).then(function(){toast('복사했어요.')}).catch(function(){toast('복사하지 못했어요.')});else toast('복사하지 못했어요.');}
+    else if(a==='editFlight')editFlight(id);
+    else if(a==='editHotel')editHotel(id);
+  });
+
+  /* ---------- 연결 ---------- */
+  async function init(){
+    draw();
+    var use=window.claude&&window.claude.use?window.claude.use.bind(window.claude):null;
+    var db=null,user=null;
+    if(use){use('dictation').then(function(d){
+      S.dict=d;
+      if(d){
+        d.onFinal(function(e){var T=S.tr;T.input=(T.input?T.input+e.text:e.text.replace(/^\s+/,''));var ta=$('#tr_in');if(ta)ta.value=T.input;});
+        d.onPartial(function(e){S.tr.partial=e.text||'';var el=$('#tr_part');if(el)el.textContent=S.tr.partial;});
+        d.onState(function(e){
+          S.tr.listening=e.state!=='idle';
+          if(e.state==='idle'){S.tr.partial='';
+            if(S.tr.viaMic&&(e.reason==='stopped'||e.reason==='viewer_stopped'||e.reason==='time_limit')&&(S.tr.input||'').trim()){S.tr.viaMic=false;runTranslate();return;}
+            S.tr.viaMic=false;}
+          render();
+        });
+      }
+      render();
+    }).catch(function(){S.dict=null;});}
+    if(use){use('tts').then(function(t){S.tts=t;}).catch(function(){S.tts=null;});}
+    if(use){use('sample').then(function(s){S.sample=s;render();}).catch(function(){S.sample=null;render();});}
+    try{db=use?await use('db'):null}catch(e){db=null}
+    try{user=use?await use('user'):null}catch(e){user=null}
+    if(!db){S.state='nodb';render();return;}
+    S.db=db;
+    try{if(user&&user.can){var c=await Promise.resolve(user.can('data.write'));if(c===false)S.canWrite=false;}}catch(e){}
+    var timer=setTimeout(function(){if(S.state==='loading'||COLLS.some(function(c){return!S.loaded[c]})){S.state='slow';render();}},10000);
+    COLLS.forEach(function(c){
+      db.collection(c).onSnapshot(function(snap){
+        var m={};snap.docs.forEach(function(d){m[d.id]=d.data()});
+        S.data[c]=m;S.loaded[c]=true;
+        if(COLLS.every(function(k){return S.loaded[k]})&&!snap.metadata.fromCache){clearTimeout(timer);S.state='ready';}
+        else if(S.state==='slow'&&!snap.metadata.fromCache&&COLLS.every(function(k){return S.loaded[k]}))S.state='ready';
+        render();
+      },function(err){clearTimeout(timer);S.state=(err&&err.code==='revoked')?'nodb':'slow';render();});
+    });
+  }
+  init();
+})();
+</script>
+</body>
+</html>
